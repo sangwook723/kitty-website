@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>키티 세상</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+    .kitty-box { border: 1px solid #ccc; padding: 15px; margin: 10px auto; width: 320px; border-radius: 8px; text-align: left; transition: all 0.3s; }
+    img { max-width: 100%; height: auto; margin-top: 10px; border-radius: 5px; }
+    .info { margin-top: 10px; line-height: 1.5; font-size: 12px; }
+    .info strong { display: inline-block; width: 80px; font-size: 12px; }
+    .guide { margin: 10px 0 20px 0; font-size: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+<h1>키티 세상</h1>
+<div class="guide">
+  헬로키티의 정보를 알고 싶다면 '헬로키티'를 입력하세요.<br>
+  망망키티의 정보를 알고 싶다면 '초코'를 입력하세요.<br>
+  상추키티의 정보를 알고 싶다면 '상추코'를 입력하세요.<br>
+  노랑키티의 정보를 알고 싶다면 '복슬'을 입력하세요
+</div>
+
+<button id="addKittyBtn">키티 추가</button>
+<div id="boxContainer"></div>
+
+<script>
+const kittyData = {
+  "헬로키티": {
+    img: "kitty.jpg",
+    name: "헬로키티",
+    height: "사과 5개",
+    weight: "사과 3개",
+    blood: "A",
+    like: "사과파이"
+  },
+  "초코": {
+    img: "ponyang.jpg",
+    name: "박우빈 (망망키티)",
+    height: "사과 25개",
+    weight: "사과 10개",
+    blood: "AB",
+    like: "초코와 포카칩과 상오기"
+  },
+  "상추코": {
+    img: "sangchoo.jpg",
+    name: "엄상추 (상추키티)",
+    height: "사과 5개",
+    weight: "사과 5개",
+    like: "주차장에 쉬하기"
+  },
+  "복슬": {
+    img: "wook.jpg",
+    name: "엄상욱 (노랑키티)",
+    height: "사과 30개",
+    weight: "사과 25개",
+    blood: "B",
+    like: "헬스와 오빈이"
+  }
+};
+
+function createKittyBox() {
+  const box = document.createElement("div");
+  box.classList.add("kitty-box");
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "이름을 입력하세요";
+
+  const btn = document.createElement("button");
+  btn.textContent = "검색";
+
+  const img = document.createElement("img");
+  img.style.display = "none";
+
+  const infoDiv = document.createElement("div");
+  infoDiv.classList.add("info");
+  infoDiv.style.display = "none";
+
+  btn.onclick = function() {
+    const keyword = input.value.trim();
+    const data = kittyData[keyword];
+
+    if(data) {
+      // 이름별 박스 색상
+      if(keyword === "헬로키티") {
+        box.style.borderColor = "red";
+        box.style.backgroundColor = "white";
+      } else if(keyword === "초코") {
+        box.style.backgroundColor = "pink";
+        box.style.borderColor = "#ccc";
+      } else if(keyword === "상추코") {
+        box.style.backgroundColor = "yellow";
+        box.style.borderColor = "#ccc";
+      } else if(keyword === "복슬") {
+        box.style.borderColor = "blue";
+        box.style.backgroundColor = "white";
+      }
+
+      img.src = data.img;  
+      img.style.display = "block";
+
+      let infoHtml = `<strong>이름:</strong> ${data.name}<br>
+                      <strong>키:</strong> ${data.height}<br>
+                      <strong>몸무게:</strong> ${data.weight}<br>`;
+      if(data.blood) { infoHtml += `<strong>혈액형:</strong> ${data.blood}형<br>`; }
+      infoHtml += `<strong>좋아하는 것:</strong> ${data.like}`;
+      infoDiv.innerHTML = infoHtml;
+      infoDiv.style.display = "block";
+
+    } else {
+      img.style.display = "none";
+      infoDiv.style.display = "none";
+      alert("해당 이름의 정보가 없습니다.");
+    }
+  };
+
+  box.appendChild(input);
+  box.appendChild(btn);
+  box.appendChild(img);
+  box.appendChild(infoDiv);
+  document.getElementById("boxContainer").appendChild(box);
+}
+
+document.getElementById("addKittyBtn").addEventListener("click", createKittyBox);
+</script>
+
+</body>
+</html>
